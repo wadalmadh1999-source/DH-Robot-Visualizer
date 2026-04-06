@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح طريقة DH - جامعة الجزيرة</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: 'Segoe UI', 'Tajawal', Arial, sans-serif; 
+    background: linear-gradient(135deg, #0a0f1a 0%, #0f1422 100%);
+    color: #e0e0e0; 
+    min-height: 100vh;
+  }
+
+  .page { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+  /* ===== رأس الجامعة ===== */
+  .university-header {
+    background: linear-gradient(135deg, #0d2a3a 0%, #0a1f2e 100%);
+    border-radius: 24px;
+    padding: 20px 25px;
+    margin: 10px 0 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border: 1px solid rgba(79,195,247,0.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .university-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4fc3f7, #81d4fa, #4fc3f7);
+  }
+  
+  .uni-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .logo-icon {
+    font-size: 2.8em;
+    background: rgba(79,195,247,0.15);
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid #4fc3f7;
+    box-shadow: 0 0 15px rgba(79,195,247,0.3);
+  }
+  
+  .logo-text {
+    text-align: right;
+  }
+  
+  .uni-name {
+    font-size: 1.4em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #fff, #4fc3f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+  }
+  
+  .uni-college {
+    font-size: 0.85em;
+    color: #90a4ae;
+    margin-top: 4px;
+  }
+  
+  .uni-supervisor {
+    font-size: 0.8em;
+    color: #ffcc80;
+    margin-top: 6px;
+  }
+  
+  .uni-badge {
+    background: linear-gradient(135deg, #1a3a5a, #0d2a40);
+    padding: 12px 24px;
+    border-radius: 60px;
+    text-align: center;
+    border: 1px solid #4fc3f7;
+    box-shadow: 0 4px 15px rgba(79,195,247,0.2);
+  }
+  
+  .batch-number {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4fc3f7;
+    letter-spacing: 2px;
+  }
+  
+  .batch-arabic {
+    font-size: 0.7em;
+    color: #b0bec5;
+    margin-top: 4px;
+  }
+
+  h1 { 
+    text-align: center; 
+    background: linear-gradient(135deg, #4fc3f7, #81d4fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8em; 
+    padding: 20px 0 10px;
+    text-shadow: 0 0 20px rgba(79,195,247,0.3);
+  }
+  
+  h2 { 
+    color: #81d4fa; 
+    font-size: 1.2em; 
+    margin: 18px 0 10px; 
+    border-right: 4px solid #4fc3f7; 
+    padding-right: 12px;
+    display: inline-block;
+  }
+
+  .card { 
+    background: linear-gradient(145deg, #1a1f2e 0%, #161b28 100%);
+    border-radius: 20px; 
+    padding: 22px; 
+    margin: 16px 0; 
+    border: 1px solid rgba(79,195,247,0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 12px 48px rgba(79,195,247,0.15);
+  }
+
+  .highlight { 
+    background: linear-gradient(135deg, #0a1a2e, #071320);
+    border: 1px solid #1565c0; 
+    border-radius: 16px; 
+    padding: 16px; 
+    margin: 12px 0; 
+  }
+  
+  .formula { 
+    background: linear-gradient(135deg, #0a1225, #0c1428);
+    border: 2px solid #1976d2; 
+    border-radius: 16px; 
+    padding: 16px; 
+    text-align: center; 
+    font-family: 'Courier New', monospace; 
+    font-size: 1.2em; 
+    color: #64b5f6; 
+    margin: 12px 0;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(25,118,210,0.2);
+  }
+  
+  .note { 
+    background: linear-gradient(135deg, #0a1f0a, #071807);
+    border-right: 4px solid #4caf50; 
+    padding: 12px 18px; 
+    border-radius: 12px; 
+    margin: 10px 0; 
+    font-size: 0.92em; 
+    color: #a5d6a7; 
+  }
+  
+  .warn { 
+    background: linear-gradient(135deg, #2a1a0a, #1f1408);
+    border-right: 4px solid #ff9800; 
+    padding: 12px 18px; 
+    border-radius: 12px; 
+    margin: 10px 0; 
+    font-size: 0.92em; 
+    color: #ffcc80; 
+  }
+
+  canvas { 
+    display: block; 
+    margin: 16px auto; 
+    border-radius: 16px; 
+    background: linear-gradient(145deg, #0c1020, #0a0e1a);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+  }
+
+  .slider-row { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    margin: 12px 0; 
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.03);
+    padding: 10px 15px;
+    border-radius: 40px;
+  }
+  
+  .slider-row label { 
+    min-width: 130px; 
+    color: #b0bec5; 
+    font-size: 0.95em; 
+    text-align: right;
+    font-weight: 500;
+  }
+  
+  input[type=range] { 
+    flex: 1; 
+    min-width: 140px; 
+    accent-color: #4fc3f7;
+    height: 5px;
+    border-radius: 10px;
+  }
+  
+  .val { 
+    min-width: 55px; 
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white; 
+    font-weight: bold; 
+    font-family: monospace; 
+    font-size: 0.95em;
+    text-align: center;
+  }
+
+  .coords { 
+    display: flex; 
+    gap: 20px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    margin: 12px 0; 
+  }
+  
+  .coord-box { 
+    background: linear-gradient(145deg, #162032, #111a28);
+    padding: 10px 20px; 
+    border-radius: 30px; 
+    text-align: center; 
+    border: 1px solid #1e3a5f;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  
+  .coord-box span { 
+    color: #80cbc4; 
+    font-family: monospace; 
+    font-size: 1.3em; 
+    font-weight: bold; 
+  }
+  
+  .coord-box p { 
+    color: #607d8b; 
+    font-size: 0.75em; 
+    margin-top: 4px; 
+  }
+
+  table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin: 12px 0; 
+    font-size: 0.9em; 
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  
+  th { 
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    color: white; 
+    padding: 12px; 
+    text-align: center; 
+  }
+  
+  td { 
+    padding: 10px; 
+    text-align: center; 
+    border-bottom: 1px solid #1e2a3a; 
+  }
+  
+  tr:nth-child(even) td { background: #151825; }
+  tr:nth-child(odd) td { background: #1a1d2e; }
+
+  .step { 
+    display: flex; 
+    gap: 15px; 
+    margin: 12px 0; 
+    align-items: flex-start;
+  }
+  
+  .step-num { 
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    color: white; 
+    width: 32px; 
+    height: 32px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: bold; 
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(21,101,192,0.4);
+  }
+  
+  .step-text { 
+    flex: 1; 
+    font-size: 0.92em; 
+    line-height: 1.6; 
+    color: #cfd8dc; 
+  }
+
+  .tabs { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .tab { 
+    padding: 10px 24px; 
+    border-radius: 40px; 
+    cursor: pointer; 
+    font-size: 0.9em; 
+    font-weight: 500;
+    border: 1px solid #2a3a5a; 
+    background: rgba(21,37,64,0.6);
+    color: #90a4ae; 
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+  
+  .tab:hover {
+    background: #1e3a5f;
+    color: white;
+    transform: translateY(-2px);
+  }
+  
+  .tab.active { 
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    color: white; 
+    border-color: #1565c0;
+    box-shadow: 0 4px 15px rgba(21,101,192,0.4);
+  }
+
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .arm-legend { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    margin: 12px 0;
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 40px;
+  }
+  
+  .leg-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 0.85em; 
+    color: #90a4ae; 
+  }
+  
+  .leg-dot { 
+    width: 14px; 
+    height: 14px; 
+    border-radius: 50%; 
+    flex-shrink: 0;
+    box-shadow: 0 0 5px currentColor;
+  }
+
+  @media(max-width:600px) {
+    .slider-row label { min-width: 100px; font-size: 0.85em; }
+    canvas { width: 100% !important; height: auto !important; }
+    .tab { padding: 6px 14px; font-size: 0.8em; }
+    .val { min-width: 45px; font-size: 0.85em; }
+    .university-header {
+      flex-direction: column;
+      text-align: center;
+      padding: 15px;
+    }
+    .uni-logo {
+      flex-direction: column;
+    }
+    .logo-text {
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ===== رأس الصفحة - معلومات الجامعة ===== -->
+<div class="university-header">
+  <div class="uni-logo">
+    <div class="logo-icon">🏛️</div>
+    <div class="logo-text">
+      <div class="uni-name">جامعة الجزيرة</div>
+      <div class="uni-college">كلية الهندسة وتكنولوجيا الصناعات</div>
+      <div class="uni-supervisor">Dr. Maha Ziada</div>
+    </div>
+  </div>
+  <div class="uni-badge">
+    <div class="batch-number">الدفعة 41</div>
+    <div class="batch-arabic">⏺ الدفعة الواحدة والأربعون</div>
+  </div>
+</div>
+
+<h1>🤖 طريقة Denavit-Hartenberg (DH)</h1>
+<h1 style="font-size:1.2em; margin-top:-10px;">الحركية الأمامية للذراع الروبوتية — بصرياً وتفاعلياً</h1>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSection('sec1',this)">🎯 المشغّل الطرفي</div>
+  <div class="tab" onclick="showSection('sec2',this)">📐 المثلث والقانون</div>
+  <div class="tab" onclick="showSection('sec3',this)">🦾 ذراع 1-DOF</div>
+  <div class="tab" onclick="showSection('sec4',this)">🤖 ذراع 2-DOF تفاعلي</div>
+  <div class="tab" onclick="showSection('sec5',this)">📊 معاملات DH</div>
+</div>
+
+<!-- سيكشن 1 -->
+<div class="section active" id="sec1">
+  <div class="card">
+    <h2>🎯 ما هو المشغّل الطرفي؟</h2>
+    <p style="line-height:1.8;font-size:0.95em;color:#cfd8dc; margin-bottom:15px;">
+      المشغّل الطرفي (End-Effector) هو <strong style="color:#4fc3f7; text-shadow:0 0 5px #4fc3f7;">آخر قطعة في الذراع الروبوتية</strong> — النقطة التي تلمس العالم الخارجي وتنفّذ المهمة.
+    </p>
+    <canvas id="c_ee" width="700" height="320" style="width:100%; height:auto; max-width:700px;"></canvas>
+    <div class="arm-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#ef5350; box-shadow:0 0 8px #ef5350;"></div> القاعدة (Base)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#42a5f5; box-shadow:0 0 8px #42a5f5;"></div> المفصل (Joint)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#66bb6a; box-shadow:0 0 8px #66bb6a;"></div> المشغّل الطرفي (End-Effector)</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#ffa726; box-shadow:0 0 8px #ffa726;"></div> الوصلة (Link)</div>
+    </div>
+    <div class="note">
+      💡 <strong>المهمة الكاملة للذراع:</strong> تحريك المشغّل الطرفي إلى أي موضع واتجاه مطلوب في الفضاء. طريقة DH تحسب بالضبط <em>أين سيكون المشغّل الطرفي</em> لأي مجموعة من زوايا المفاصل.
+    </div>
+  </div>
+</div>
+
+<!-- سيكشن 2 -->
+<div class="section" id="sec2">
+  <div class="card">
+    <h2>📐 لماذا cos و sin؟ — من المثلث إلى الذراع</h2>
+    <canvas id="c_trig" width="700" height="280" style="width:100%; height:auto; max-width:700px;"></canvas>
+    <div class="highlight">
+      <h3 style="margin-top:0;">✨ الفكرة الأساسية:</h3>
+      <p style="line-height:1.8;font-size:0.95em;margin-top:10px;">
+        إذا كان لديك وصلة طولها <strong style="color:#ffa726; font-size:1.1em;">a</strong> وهي مائلة بزاوية <strong style="color:#ef9a9a; font-size:1.1em;">θ</strong> عن المحور الأفقي، فإن:
+      </p>
+      <div class="formula">
+        🟦 المسافة الأفقية (x) = <strong style="color:#42a5f5;">a · cos(θ)</strong><br>
+        🟩 المسافة الرأسية (y) = <strong style="color:#66bb6a;">a · sin(θ)</strong>
+      </div>
+      <p style="font-size:0.9em;color:#90a4ae;line-height:1.6; text-align:center;">
+        ⚡ هذا هو نفس مثلث المدرسة — المثلث القائم. cos يعطيك الإسقاط الأفقي، sin يعطيك الإسقاط الرأسي.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- سيكشن 3 -->
+<div class="section" id="sec3">
+  <div class="card">
+    <h2>🦾 ذراع بمفصل واحد (1-DOF) — حرّك الزاوية وشاهد</h2>
+    <div class="slider-row">
+      <label>📐 زاوية المفصل θ₁</label>
+      <input type="range" id="s1_t1" min="-170" max="170" value="45">
+      <span class="val" id="v1_t1">45°</span>
+    </div>
+    <div class="slider-row">
+      <label>📏 طول الوصلة a₁</label>
+      <input type="range" id="s1_a1" min="40" max="140" value="100">
+      <span class="val" id="v1_a1">100</span>
+    </div>
+    <canvas id="c_1dof" width="700" height="320" style="width:100%; height:auto; max-width:700px;"></canvas>
+    <div class="coords">
+      <div class="coord-box"><span id="x1_val">—</span><p>📐 x = a₁·cos(θ₁)</p></div>
+      <div class="coord-box"><span id="y1_val">—</span><p>📏 y = a₁·sin(θ₁)</p></div>
+    </div>
+    <div class="note">
+      🔑 <strong>الاستنتاج:</strong> عندما يدور المفصل بزاوية θ₁، يرسم المشغّل الطرفي <strong>دائرة نصف قطرها a₁</strong>. هذا هو القانون الكامل لذراع وصلة واحدة!
+    </div>
+  </div>
+</div>
+
+<!-- سيكشن 4 -->
+<div class="section" id="sec4">
+  <div class="card">
+    <h2>🤖 ذراع مفصلين (2-DOF) — الشرح الكامل للقانون</h2>
+    <div class="slider-row">
+      <label>🔄 θ₁ (مفصل القاعدة)</label>
+      <input type="range" id="s2_t1" min="-170" max="170" value="30">
+      <span class="val" id="v2_t1">30°</span>
+    </div>
+    <div class="slider-row">
+      <label>🔄 θ₂ (المفصل الثاني)</label>
+      <input type="range" id="s2_t2" min="-170" max="170" value="50">
+      <span class="val" id="v2_t2">50°</span>
+    </div>
+    <div class="slider-row">
+      <label>📏 طول a₁</label>
+      <input type="range" id="s2_a1" min="30" max="120" value="90">
+      <span class="val" id="v2_a1">90</span>
+    </div>
+    <div class="slider-row">
+      <label>📏 طول a₂</label>
+      <input type="range" id="s2_a2" min="30" max="120" value="70">
+      <span class="val" id="v2_a2">70</span>
+    </div>
+    <canvas id="c_2dof" width="700" height="360" style="width:100%; height:auto; max-width:700px;"></canvas>
+    <div class="coords">
+      <div class="coord-box"><span id="x2_val">—</span><p>📍 x النهائي</p></div>
+      <div class="coord-box"><span id="y2_val">—</span><p>📍 y النهائي</p></div>
+      <div class="coord-box"><span id="j2_val">—</span><p>📍 موضع المفصل 2</p></div>
+    </div>
+    <div class="formula">
+      📐 x = a₁·cos(θ₁) + a₂·cos(θ₁ + θ₂)<br>
+      📏 y = a₁·sin(θ₁) + a₂·sin(θ₁ + θ₂)
+    </div>
+    <div class="warn">
+      ⚠️ <strong>لماذا (θ₁ + θ₂) وليس θ₂ فقط؟</strong><br>
+      لأن المفصل الثاني <strong>مبنيّ فوق</strong> المفصل الأول — زاويته الحقيقية في الفضاء هي مجموع الزاويتين.
+      مثل: إذا دار كتفك 30° وكوعك 50° إضافية، فإن رسغك في 80° من المحور الأصلي.
+    </div>
+  </div>
+</div>
+
+<!-- سيكشن 5 -->
+<div class="section" id="sec5">
+  <div class="card">
+    <h2>📊 معاملات DH الأربعة — بالصورة</h2>
+    <canvas id="c_dh" width="700" height="340" style="width:100%; height:auto; max-width:700px;"></canvas>
+
+    <table>
+      <tr><th>المعامل</th><th>ماذا يقيس؟</th><th>من أين؟</th><th>إلى أين؟</th><th>متغير؟</th></tr>
+      <tr><td><strong style="color:#ef9a9a">θᵢ</strong></td><td>دوران حول Z</td><td>Xᵢ₋₁</td><td>Xᵢ</td><td>✅ دوراني</td></tr>
+      <tr><td><strong style="color:#80cbc4">dᵢ</strong></td><td>إزاحة على Z</td><td>مبدأ {i-1}</td><td>قاعدة العمود المشترك</td><td>✅ انزلاقي</td></tr>
+      <tr><td><strong style="color:#ffa726">aᵢ</strong></td><td>طول على X</td><td>قاعدة العمود المشترك</td><td>مبدأ {i}</td><td>❌ ثابت</td></tr>
+      <tr><td><strong style="color:#ce93d8">αᵢ</strong></td><td>دوران حول X</td><td>Zᵢ₋₁</td><td>Zᵢ</td><td>❌ ثابت</td></tr>
+    </table>
+
+    <div class="note">
+      💡 <strong>القاعدة السهلة:</strong> لكل مفصل، اسأل نفسك 4 أسئلة فقط:<br>
+      🔄 كم دار؟ (θ) / 📏 كم تحرّك على محوره؟ (d) / 📐 كم طول الوصلة؟ (a) / 🔄 كم ميل المحور التالي؟ (α)
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ========== جميع دوال الرسم والتفاعل ==========
+const d2r = d => d * Math.PI / 180;
+
+function clr(ctx, w, h) {
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = '#0d1117';
+  ctx.fillRect(0,0,w,h);
+}
+
+function grid(ctx, cx, cy, scale, w, h) {
+  ctx.strokeStyle = '#1a2a3a';
+  ctx.lineWidth = 1;
+  for(let x = cx % scale; x < w; x += scale) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y = cy % scale; y < h; y += scale) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.strokeStyle = '#1e3a5a';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+  ctx.fillStyle = '#2a4a6a';
+  ctx.font = '12px monospace';
+  ctx.fillText('x', w-14, cy-6);
+  ctx.fillText('y', cx+6, 14);
+}
+
+function arrow(ctx, x1,y1,x2,y2,color,lw=2,hs=10) {
+  const dx=x2-x1, dy=y2-y1, angle=Math.atan2(dy,dx);
+  ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=lw;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-hs*Math.cos(angle-0.4),y2-hs*Math.sin(angle-0.4));
+  ctx.lineTo(x2-hs*Math.cos(angle+0.4),y2-hs*Math.sin(angle+0.4));
+  ctx.closePath(); ctx.fill();
+}
+
+function joint(ctx,x,y,r,color='#42a5f5') {
+  ctx.shadowBlur = 8; ctx.shadowColor = color;
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle=color; ctx.fill();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+function link(ctx,x1,y1,x2,y2,color='#ffa726',lw=7) {
+  ctx.strokeStyle=color; ctx.lineWidth=lw;
+  ctx.lineCap='round';
+  ctx.shadowBlur = 5; ctx.shadowColor = color;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.shadowBlur = 0;
+}
+
+function label(ctx,text,x,y,color='#e0e0e0',size=13,align='center') {
+  ctx.fillStyle=color; ctx.font=`${size}px 'Segoe UI', Arial`;
+  ctx.textAlign=align; ctx.textBaseline='middle';
+  ctx.fillText(text,x,y);
+}
+
+function angleArc(ctx,cx,cy,r,a1,a2,color,lw=2) {
+  ctx.beginPath(); ctx.arc(cx,cy,r,a1,a2);
+  ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.stroke();
+}
+
+// رسم سيكشن 1
+(function drawEE() {
+  const cv = document.getElementById('c_ee');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  cv.width = 700; cv.height = 320;
+  const W = cv.width, H = cv.height;
+  clr(ctx, W, H);
+  const scale = W/700;
+  const cx = W*0.18, cy = H*0.75;
+  ctx.fillStyle = '#ef5350';
+  ctx.fillRect(cx-20*scale, cy, 40*scale, 14*scale);
+  const j1x=cx, j1y=cy;
+  const j2x=cx+130*scale, j2y=cy-50*scale;
+  link(ctx, j1x,j1y, j2x,j2y, '#ffa726', 9*scale);
+  joint(ctx, j1x,j1y, 11*scale, '#ef5350');
+  label(ctx,'مفصل 1',j1x,j1y+24*scale,'#ef9a9a',12*scale);
+  const j3x=cx+240*scale, j3y=cy-90*scale;
+  link(ctx, j2x,j2y, j3x,j3y, '#ffa726', 9*scale);
+  joint(ctx, j2x,j2y, 10*scale, '#42a5f5');
+  label(ctx,'مفصل 2',j2x,j2y-22*scale,'#90caf9',12*scale);
+  const j4x=cx+330*scale, j4y=cy-60*scale;
+  link(ctx, j3x,j3y, j4x,j4y, '#78909c', 8*scale);
+  joint(ctx, j3x,j3y, 10*scale, '#42a5f5');
+  const ex=j4x, ey=j4y;
+  joint(ctx, ex,ey, 12*scale, '#66bb6a');
+  ctx.strokeStyle='#66bb6a'; ctx.lineWidth=5*scale;
+  ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex+20*scale,ey-15*scale); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex+20*scale,ey+15*scale); ctx.stroke();
+  label(ctx,'المشغّل الطرفي',ex+20*scale,ey-36*scale,'#66bb6a',13*scale);
+})();
+
+// رسم سيكشن 2
+(function drawTrig() {
+  const cv = document.getElementById('c_trig');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  cv.width = 700; cv.height = 280;
+  const W=cv.width, H=cv.height;
+  clr(ctx,W,H);
+  const ox=160, oy=210;
+  const theta=d2r(40), a=180;
+  const ex=ox+a*Math.cos(theta), ey=oy-a*Math.sin(theta);
+  grid(ctx,ox,oy,50,W,H);
+  ctx.strokeStyle='#ffa726'; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ex,ey); ctx.stroke();
+  ctx.strokeStyle='#42a5f5'; ctx.lineWidth=3; ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ex,oy); ctx.stroke();
+  ctx.strokeStyle='#ef5350'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(ex,oy); ctx.lineTo(ex,ey); ctx.stroke();
+  ctx.setLineDash([]);
+  angleArc(ctx,ox,oy,45,-theta,0,'#ef9a9a',3);
+  joint(ctx,ox,oy,8,'#ef5350');
+  joint(ctx,ex,ey,10,'#66bb6a');
+  label(ctx,'θ',ox+60,oy-18,'#ef9a9a',15);
+  label(ctx,'x = a·cos(θ)',(ox+ex)/2,oy+22,'#42a5f5',13);
+  label(ctx,'y = a·sin(θ)',ex+70,(oy+ey)/2,'#ef5350',13);
+})();
+
+// رسم 1-DOF
+function draw1dof() {
+  const cv=document.getElementById('c_1dof');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  cv.width=700; cv.height=320;
+  const W=cv.width,H=cv.height;
+  clr(ctx,W,H);
+  const cx=W/2,cy=H/2+20;
+  const t1=d2r(parseFloat(document.getElementById('s1_t1').value));
+  const a1=parseFloat(document.getElementById('s1_a1').value);
+  const a1px=a1*1.5;
+  grid(ctx,cx,cy,50,W,H);
+  ctx.beginPath(); ctx.arc(cx,cy,a1px,0,Math.PI*2);
+  ctx.strokeStyle='#1e3a5a'; ctx.lineWidth=1.5; ctx.stroke();
+  const ex=cx+a1px*Math.cos(t1), ey=cy-a1px*Math.sin(t1);
+  link(ctx,cx,cy,ex,ey,'#ffa726',8);
+  angleArc(ctx,cx,cy,40,-t1,0,'#ef9a9a',3);
+  label(ctx,'θ₁',cx+55,cy-18,'#ef9a9a',14);
+  joint(ctx,cx,cy,11,'#ef5350');
+  joint(ctx,ex,ey,12,'#66bb6a');
+  const xv=((ex-cx)/1.5).toFixed(1), yv=((cy-ey)/1.5).toFixed(1);
+  document.getElementById('x1_val').textContent = xv;
+  document.getElementById('y1_val').textContent = yv;
+}
+
+// رسم 2-DOF
+function draw2dof() {
+  const cv=document.getElementById('c_2dof');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  cv.width=700; cv.height=360;
+  const W=cv.width,H=cv.height;
+  clr(ctx,W,H);
+  const cx=W/2,cy=H/2+20;
+  const t1=d2r(parseFloat(document.getElementById('s2_t1').value));
+  const t2=d2r(parseFloat(document.getElementById('s2_t2').value));
+  const a1=parseFloat(document.getElementById('s2_a1').value)*1.5;
+  const a2=parseFloat(document.getElementById('s2_a2').value)*1.5;
+  grid(ctx,cx,cy,50,W,H);
+  const j2x=cx+a1*Math.cos(t1), j2y=cy-a1*Math.sin(t1);
+  const ex=j2x+a2*Math.cos(t1+t2), ey=j2y-a2*Math.sin(t1+t2);
+  ctx.beginPath(); ctx.arc(cx,cy,a1+a2,0,Math.PI*2);
+  ctx.strokeStyle='#1e2a1e'; ctx.lineWidth=1.5; ctx.stroke();
+  link(ctx,cx,cy,j2x,j2y,'#ffa726',9);
+  link(ctx,j2x,j2y,ex,ey,'#42a5f5',8);
+  angleArc(ctx,cx,cy,44,-t1,0,'#ef9a9a',3);
+  label(ctx,'θ₁',cx+60,cy-16,'#ef9a9a',14);
+  angleArc(ctx,j2x,j2y,35,-t1-t2,-t1,'#80cbc4',3);
+  joint(ctx,cx,cy,12,'#ef5350');
+  joint(ctx,j2x,j2y,11,'#42a5f5');
+  joint(ctx,ex,ey,13,'#66bb6a');
+  const xf=((ex-cx)/1.5).toFixed(1), yf=((cy-ey)/1.5).toFixed(1);
+  const j2xf=((j2x-cx)/1.5).toFixed(1), j2yf=((cy-j2y)/1.5).toFixed(1);
+  document.getElementById('x2_val').textContent = xf;
+  document.getElementById('y2_val').textContent = yf;
+  document.getElementById('j2_val').textContent = `(${j2xf}, ${j2yf})`;
+}
+
+// رسم سيكشن 5
+(function drawDH() {
+  const cv=document.getElementById('c_dh');
+  if(!cv) return;
+  const ctx=cv.getContext('2d');
+  cv.width=700; cv.height=340;
+  const W=cv.width, H=cv.height;
+  clr(ctx,W,H);
+  const f0x=120, f0y=200;
+  const f1x=450, f1y=160;
+  const alpha=d2r(20), theta=d2r(35);
+  ctx.strokeStyle='#ffa726'; ctx.lineWidth=10; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(f0x,f0y); ctx.lineTo(f1x,f1y); ctx.stroke();
+  arrow(ctx,f0x,f0y,f0x+70,f0y,'#ef5350',3,10);
+  arrow(ctx,f0x,f0y,f0x,f0y-70,'#4caf50',3,10);
+  arrow(ctx,f0x,f0y,f0x+20,f0y-20,'#42a5f5',3,10);
+  label(ctx,'X₀',f0x+78,f0y,'#ef5350',13,'left');
+  label(ctx,'Y₀',f0x,f0y-80,'#4caf50',13);
+  label(ctx,'Z₀',f0x+24,f0y-28,'#42a5f5',13,'left');
+  const ca=Math.cos(alpha), sa=Math.sin(alpha);
+  arrow(ctx,f1x,f1y,f1x+65*ca,f1y-65*sa,'#ef5350',3,10);
+  arrow(ctx,f1x,f1y,f1x+20,f1y-70,'#4caf50',3,10);
+  arrow(ctx,f1x,f1y,f1x+25,f1y-25,'#42a5f5',3,10);
+  label(ctx,'Xᵢ',f1x+68*ca+6,f1y-68*sa,'#ef5350',13,'left');
+  label(ctx,'Yᵢ',f1x+24,f1y-80,'#4caf50',13);
+  label(ctx,'Zᵢ',f1x+28,f1y-30,'#42a5f5',13,'left');
+  joint(ctx,f0x,f0y,12,'#1565c0');
+  joint(ctx,f1x,f1y,12,'#1565c0');
+  ctx.strokeStyle='#ce93d8'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(f1x,f1y,45,-Math.PI/2,-Math.PI/2+alpha); ctx.stroke();
+  label(ctx,'αᵢ',f1x+55,f1y-55,'#ce93d8',14);
+  ctx.strokeStyle='#ef9a9a'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(f0x,f0y,45,0,-theta,true); ctx.stroke();
+  label(ctx,'θᵢ',f0x+55,f0y-16,'#ef9a9a',14);
+  ctx.strokeStyle='#80cbc4'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(f0x-30,f0y); ctx.lineTo(f0x-30,f0y-30); ctx.stroke();
+  label(ctx,'dᵢ',f0x-50,f0y-15,'#80cbc4',13);
+})();
+
+// Events
+document.getElementById('s1_t1').addEventListener('input',function(){
+  document.getElementById('v1_t1').textContent=this.value+'°'; draw1dof();
+});
+document.getElementById('s1_a1').addEventListener('input',function(){
+  document.getElementById('v1_a1').textContent=this.value; draw1dof();
+});
+document.getElementById('s2_t1').addEventListener('input',function(){
+  document.getElementById('v2_t1').textContent=this.value+'°'; draw2dof();
+});
+document.getElementById('s2_t2').addEventListener('input',function(){
+  document.getElementById('v2_t2').textContent=this.value+'°'; draw2dof();
+});
+document.getElementById('s2_a1').addEventListener('input',function(){
+  document.getElementById('v2_a1').textContent=this.value; draw2dof();
+});
+document.getElementById('s2_a2').addEventListener('input',function(){
+  document.getElementById('v2_a2').textContent=this.value; draw2dof();
+});
+
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  if(id==='sec3') draw1dof();
+  if(id==='sec4') draw2dof();
+}
+
+draw1dof();
+draw2dof();
+</script>
+</body>
+  </html>
